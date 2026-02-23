@@ -1,0 +1,43 @@
+server.contextPath=/mobileweb
+
+welcome.message: Hello World RBT-MobileWeb
+
+#rbtuser.url= jdbc:oracle:thin:@//(DESCRIPTION=(LOAD_BALANCE=on)(ADDRESS_LIST=(ADDRESS=(PROTOCOL=TCP)(HOST=10.195.30.40)(PORT=1521)))(CONNECT_DATA=(SERVICE_NAME=crstemp)(SERVER = dedicated)))/crbt 
+#10.195.30.40:1521/rbtuser
+#rbtuser.username=rbtuser
+#rbtuser.password=rbtuser1
+#rbtuser.driverClass=oracle.jdbc.driver.OracleDriver
+
+mybatis.config-location=classpath:mybatis-config.xml
+
+# THYMELEAF
+#Enable template caching.
+spring.thymeleaf.cache=false 
+# Check that the template exists before rendering it.
+#spring.thymeleaf.check-template=true 
+# Check that the templates location exists.
+#spring.thymeleaf.check-template-location=true 
+# Content-Type value.
+#spring.thymeleaf.content-type=text/html 
+# Enable MVC Thymeleaf view resolution.
+#spring.thymeleaf.enabled=true 
+# Template encoding.
+#spring.thymeleaf.encoding=UTF-8 
+# Comma-separated list of view names that should be excluded from resolution.
+#spring.thymeleaf.excluded-view-names= 
+# Template mode to be applied to templates. See also StandardTemplateModeHandlers.
+#spring.thymeleaf.mode=HTML5 
+# Prefix that gets prepended to view names when building a URL.
+#spring.thymeleaf.prefix=classpath:/templates/ 
+# Suffix that gets appended to view names when building a URL.
+#spring.thymeleaf.suffix=.html 
+# Order of the template resolver in the chain.
+#spring.thymeleaf.template-resolver-order= 
+# Comma-separated list of view names that can be resolved.
+#spring.thymeleaf.view-names= 
+
+# DISABLE UNUSED ENDPOINT
+management.port=-1
+endpoints.enabled=false
+endpoints.routes.enabled=false
+spring.jmx.enabled=false

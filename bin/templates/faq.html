@@ -1,0 +1,38 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org">
+<head lang="en" th:replace="support/header :: header"> </head>
+
+<body th:onload="'getHtmlfile(\''+${defaulttab}+'\',\''+${defaultpath}+'\');'">
+
+<div lang="en" th:replace="support/navbar :: navbar"> </div>
+
+<!-- <script src="https://www.w3schools.com/lib/w3.js"></script> -->
+<div class="container">
+	<p>&nbsp;</p>	
+	
+	<ul class="nav nav-tabs nav-justified" role="tablist">
+	  <li role="presentation" th:each="datanav,iterStat : ${listFAQ}" th:attr="class=${iterStat.index==0}?'active':''"><a th:id="${'tab_'+iterStat.index}" th:href="${'#content_'+iterStat.index}" th:attr="aria-controls=${'content_'+iterStat.index}" th:onclick="'getHtmlfile(\''+${'content_'+iterStat.index}+'\',\''+${datanav.detailDesc}+'\');'" role="tab" data-toggle="tab"><b><span th:text="${datanav.detailName}"></span></b></a></li>
+	</ul>
+	
+	<!-- Tab panes -->
+	<div class="tab-content">
+	  <div th:each="datatab,iterStatcontent : ${listFAQ}" role="tabpanel" th:attr="class=${iterStatcontent.index==0}?'tab-pane active':'tab-pane'" th:id="${'content_'+iterStatcontent.index}">
+	  	<!-- <span th:attr="w3-include-html=${datatab.detailDesc}"></span> -->
+	  </div>	  
+	</div>
+</div>
+
+<script type="text/javascript" th:inline="javascript">
+//w3.includeHTML();
+
+function getHtmlfile(divtarget,pathhtml)  {
+	$.get(pathhtml, function(data) {
+	    $("#"+divtarget).html(data);
+	    ga('send', 'event', 'Info', 'FAQ', pathhtml)
+	  });	
+}
+</script>	
+<div lang="en" th:replace="support/footer :: footer"> </div>
+
+</body>
+</html>

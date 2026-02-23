@@ -1,0 +1,113 @@
+<div th:fragment="homebody">
+
+<div class="container">
+	<!-- Carousel
+	================================================== -->
+	<div id="myCarousel" class="carousel slide" data-ride="carousel">
+	  <!-- Indicators -->
+	  <ol class="carousel-indicators">
+	  	<li data-target="#myCarousel" th:each="carousel,iterStat : ${listcarousel}" th:attr="data-slide-to=${iterStat.index},class=${iterStat.index==0}?'active':''"></li>    
+	  </ol>
+	  <div class="carousel-inner" role="listbox">
+	  	<div align="center" th:each="carousel,iterStat : ${listcarousel}" th:attr="class=${iterStat.index==0}?'item active':'item'">
+	      <a th:href="${carousel.detailType=='buy'}?'#myModal':@{'listmenu?'+${carousel.detailType}}" data-toggle="modal" th:attr="data-name=${carousel.detailName},data-artist=${carousel.detailArtist},data-title=${carousel.detailTitle},data-artist_short=${carousel.detailArtist_short},data-title_short=${carousel.detailTitle_short},data-mcode=${carousel.detailMcode},data-vcode=${carousel.detailVcode},data-img=${carousel.pathImg},data-sound=${carousel.pathSong},data-purch_type=${carousel.detailPurc}" th:attrappend="__${carousel.detailAttr}__"><img class="img-responsive" th:src="${carousel.detailImg}" th:attr="alt=${carousel.detailName}" onerror="this.src='/mobileweb/img/rbt.png'" /></a>          
+	    </div>
+	  </div>
+	  <a class="left carousel-control" href="#myCarousel" role="button" data-slide="prev">
+	    <span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>
+	    <span class="sr-only">Previous</span>
+	  </a>
+	  <a class="right carousel-control" href="#myCarousel" role="button" data-slide="next">
+	    <span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span>
+	    <span class="sr-only">Next</span>
+	  </a>
+	</div><!-- /.carousel end -->
+</div>	
+
+<div class="container">    		 
+	<div class="row">
+		<div class="col-lg-9">
+		  	<div class="row">
+				<div class="col-lg-12">          
+					<h2 class="page-header"><b>Top 100</b><span class="pull-right"><a th:href="@{/listsong(hd=top)}" class="btn btn-primary btn-large">more &raquo;</a></span></h2>
+					<div class="row">
+						<div class="col-sm-3 col-xs-3" th:each="top,iterStat : ${topchart}">
+						<div class="thumbnail">
+						  <!-- <div align="center"><h4 th:text="${top.numRow}"></h4></div> -->
+						  <a href="#myModal" data-toggle="modal" th:attr="data-artist=${top.singer},data-title=${top.clip_name},data-artist_short=${top.singer_short},data-title_short=${top.clip_name_short},data-mcode=${top.mcode},data-vcode=${top.vcode},data-img=${top.pathImg},data-sound=${top.pathSong}"><img id="imgmcode" width="200" height="200" class="img-responsive" th:src="${top.pathImg}" th:attr="alt=${iterStat.index}" onerror="this.src='/mobileweb/img/rbt.png'" /></a>
+						  <div class="titleartist">						    
+						  <b><span class="artist" th:text="${top.singer_short}"></span></b><br /><!-- <h5><b><span th:text="${top.singer_short}"></span></b></h5> -->
+						  <span th:text="${top.clip_name_short}"></span>						  
+						  </div>
+						</div>  
+						</div>					
+					</div>
+				</div><!-- /.col-lg-12 -->
+			</div> 
+			<div class="row">
+				<div class="col-lg-12">          
+					<h2 class="page-header"><b>New Releases</b><span class="pull-right"><a th:href="@{/listsong(hd=new)}" class="btn btn-primary btn-large">more &raquo;</a></span></h2> 
+					<div class="row">
+						<div class="col-sm-3 col-xs-3" th:each="newcat,iterStat : ${newchart}">
+						<div class="thumbnail">
+						  <!-- <div align="center"><h4 th:text="${newcat.numRow}"></h4></div> -->
+						  <a href="#myModal" data-toggle="modal" th:attr="data-artist=${newcat.singer},data-title=${newcat.clip_name},data-artist_short=${newcat.singer_short},data-title_short=${newcat.clip_name_short},data-mcode=${newcat.mcode},data-vcode=${newcat.vcode},data-img=${newcat.pathImg},data-sound=${newcat.pathSong}"><img width="200" height="200" class="img-responsive" th:src="${newcat.pathImg}" th:attr="alt=${iterStat.index}" onerror="this.src='/mobileweb/img/rbt.png'" /></a>
+						  <div class="titleartist"> 
+						  <b><span class="artist" th:text="${newcat.singer_short}"></span></b><br /><!-- <h5><b><span th:text="${newcat.singer_short}"></span></b></h5> -->
+						  <span th:text="${newcat.clip_name_short}"></span>						  
+						  </div>
+						</div>  
+						</div>		
+					</div>
+				</div><!-- /.col-lg-12 -->
+			</div>
+		</div><!-- /.col-lg-9 TOP NEW--> 
+		<div class="col-lg-3">  
+			<p>&nbsp;</p>
+			<div class="row">
+				<div class="col-lg-12">
+			    	<div class="panel panel-info">
+			            <div class="panel-heading">
+							<h4 class="panel-title"><b><span th:text="${ecHeader}"></span></b></h4>
+						</div>
+						<div class="panel-body">                    
+							<div class="row">
+								<div class="col-xs-4" th:each="ec,iterStat : ${listec}" th:if="${iterStat.index &lt; 3}">  
+								  <a th:href="${ec.detailType=='buy'}?'#myModal':@{'listmenu?'+${ec.detailType}}" data-toggle="modal" th:attr="data-name=${ec.detailName},data-artist=${ec.detailArtist},data-title=${ec.detailTitle},data-artist_short=${ec.detailArtist_short},data-title_short=${ec.detailTitle_short},data-mcode=${ec.detailMcode},data-vcode=${ec.detailVcode},data-img=${ec.pathImg},data-sound=${ec.pathSong},data-purch_type=${ec.detailPurc}" th:attrappend="__${ec.detailAttr}__"><img width="100" height="100" class="img-responsive" th:src="${ec.pathImg}" th:attr="alt=${iterStat.index}" onerror="this.src='/mobileweb/img/rbt.png'" /></a>
+								  <span th:text="${#strings.length(ec.detailTitle_short) le 10}?'&nbsp;':''"></span>
+								  <span class="text-muted" th:text="${ec.detailTitle_short}" th:attr="style='font-size:12px'"></span>						 
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-xs-4" th:each="ec,iterStat : ${listec}" th:if="${iterStat.index &gt; 2 and iterStat.index &lt; 6}">  
+								  <a th:href="${ec.detailType=='buy'}?'#myModal':@{'listmenu?'+${ec.detailType}}" data-toggle="modal" th:attr="data-name=${ec.detailName},data-artist=${ec.detailArtist},data-title=${ec.detailTitle},data-artist_short=${ec.detailArtist_short},data-title_short=${ec.detailTitle_short},data-mcode=${ec.detailMcode},data-vcode=${ec.detailVcode},data-img=${ec.pathImg},data-sound=${ec.pathSong},data-purch_type=${ec.detailPurc}" th:attrappend="__${ec.detailAttr}__"><img width="100" height="100" class="img-responsive" th:src="${ec.pathImg}" th:attr="alt=${iterStat.index}" onerror="this.src='/mobileweb/img/rbt.png'" /></a>
+								  <span th:text="${#strings.length(ec.detailTitle_short) le 10}?'&nbsp;':''"></span>
+								  <span class="text-muted" th:text="${ec.detailTitle_short}" th:attr="style='font-size:12px'"></span>						 
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-xs-4" th:each="ec,iterStat : ${listec}" th:if="${iterStat.index &gt; 5 and iterStat.index &lt; 9}">  
+								  <a th:href="${ec.detailType=='buy'}?'#myModal':@{'listmenu?'+${ec.detailType}}" data-toggle="modal" th:attr="data-name=${ec.detailName},data-artist=${ec.detailArtist},data-title=${ec.detailTitle},data-artist_short=${ec.detailArtist_short},data-title_short=${ec.detailTitle_short},data-mcode=${ec.detailMcode},data-vcode=${ec.detailVcode},data-img=${ec.pathImg},data-sound=${ec.pathSong},data-purch_type=${ec.detailPurc}" th:attrappend="__${ec.detailAttr}__"><img width="100" height="100" class="img-responsive" th:src="${ec.pathImg}" th:attr="alt=${iterStat.index}" onerror="this.src='/mobileweb/img/rbt.png'" /></a>
+								  <span th:text="${#strings.length(ec.detailTitle_short) le 10}?'&nbsp;':''"></span>
+								  <span class="text-muted" th:text="${ec.detailTitle_short}" th:attr="style='font-size:12px'"></span>						 
+								</div>
+							</div>
+						</div> 
+			        </div>
+			    </div>
+			</div>
+		   
+			<div class="row">
+				<div class="col-lg-12">			                            
+	                <div class="list-group">
+	                  <a class="list-group-item active" th:href="@{/listmenu(id=${idgroup1})}"><b><span th:text="${group1Header}"></span></b></a>
+	                  <a class="list-group-item" th:each="listsong1,iterStat : ${listgroup1}" th:if="${iterStat.index &lt; 4}" th:href="${listsong1.detailType=='buy'}?'#myModal':@{'listmenu?'+${listsong1.detailType}}" data-toggle="modal" th:attr="data-name=${listsong1.detailName},data-artist=${listsong1.detailArtist},data-title=${listsong1.detailTitle},data-artist_short=${listsong1.detailArtist_short},data-title_short=${listsong1.detailTitle_short},data-mcode=${listsong1.detailMcode},data-vcode=${listsong1.detailVcode},data-img=${listsong1.pathImg},data-sound=${listsong1.pathSong},data-purch_type=${listsong1.detailPurc}" th:attrappend="__${listsong1.detailAttr}__" th:text="${listsong1.detailArtist_short}+' - '+${listsong1.detailTitle_short}"></a>
+	                  <!-- <a href="#myModal" class="list-group-item" data-toggle="modal" th:each="listsong1,iterStat : ${listgroup1}" th:text="${listsong1.singer}+' - '+${listsong1.clip_name_short}" th:attr="data-artist=${listsong1.singer},data-title=${listsong1.clip_name},data-artist_short=${listsong1.singer_short},data-title_short=${listsong1.clip_name_short},data-mcode=${listsong1.mcode},data-vcode=${listsong1.vcode},data-img=${listsong1.pathImg},data-sound=${listsong1.pathSong}"></a> -->
+	                </div>
+			    </div>
+			</div>		   		   
+		</div><!-- /.col-lg-3 -->      
+	</div><!-- /.row -->
+</div><!-- /.container -->
+
+</div>

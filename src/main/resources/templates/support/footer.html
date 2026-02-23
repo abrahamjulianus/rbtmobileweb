@@ -1,0 +1,302 @@
+<div th:fragment="footer">
+	<!-- Modal
+	================================================== -->
+	<div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+	  <div class="modal-dialog" role="document">
+	    <div class="modal-content">
+	      <div class="modal-header">
+	        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+	        <h4 class="modal-title" id="myModalLabel">Purchase</h4>
+	      </div>
+	      <div class="modal-body">
+	        <div class="row placeholders">
+	            <div class="col-sm-12 col-xs-12 placeholder">
+	            	<div class="overlaythumbnail">    
+	                    <div class="overlaycaption">
+	                        <img th:src="@{/img/play.png}" name="pic" id="pic" width="50" height="50" class="img-responsive" alt="Play" />	<!-- onclick="changeImage($(this).data('sound'))" -->                        
+	                    </div>
+	                    <img width="180" height="180" class="img-thumbnail" onerror="this.src='/mobileweb/img/rbt.png'" />
+	                    <h5 name="imgartist" id="imgartist"></h5>
+						<span class="text-muted" name="imgtitle" id="imgtitle"></span> 
+	             	</div>
+	            <h3>Silahkan masukan nomor XL anda pada form di bawah ini</h3>              	       
+	            <form id="subscribe-form" th:attr="action=@{/buy}">  <!-- action=@{/token} -->
+	                <div class="form-group">                      
+	                  <input type="text" id="msisdn" name="msisdn" placeholder="nomor XL anda" class="form-control" /> 
+	                  <input type="hidden" class="detailname" name="detailname" /> 
+	                  <input type="hidden" class="artist" name="artist" />
+	                  <input type="hidden" class="title" name="title" />
+	                  <input type="hidden" class="artist_short" name="artist_short" />
+	                  <input type="hidden" class="title_short" name="title_short" />
+	                  <input type="hidden" class="mcode" name="mcode" /> 
+	                  <input type="hidden" class="vcode" name="vcode" />    
+	                  <input type="hidden" class="songimg" name="songimg" /> 
+	                  <input type="hidden" class="songsound" name="songsound" /> 
+	                  <input type="hidden" class="kd_free" name="kd_free" />
+	                  <input type="hidden" class="kd_5k" name="kd_5k" />
+	                  <input type="hidden" class="kd_3k" name="kd_3k" />
+	                  <input type="hidden" class="kd_2k" name="kd_2k" />
+	                  <input type="hidden" class="kd_1k" name="kd_1k" />
+	                  <input type="hidden" class="purch_type" name="purch_type" />                   
+	                </div>
+	                
+	                <button name="buysubmit" id="buysubmit" type="submit" class="btn btn-lg btn-warning" data-toggle="modal">Lanjut</button>
+	            </form>                        
+	            </div>           
+	        </div>
+	      </div>
+	      <div class="modal-footer">
+	        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+	      </div>
+	    </div>
+	  </div>
+	</div><!-- /.modal end -->
+
+	<!-- Modal Info
+	================================================== -->
+	<div class="modal fade" id="myModalInfo" tabindex="-1" role="dialog" aria-labelledby="myModalInfoLabel">
+	  <div class="modal-dialog" role="document">
+	    <div class="modal-content">
+	      <div class="modal-header">
+	        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+	        <h4 class="modal-title" id="myModalInfoLabel">Info</h4>
+	      </div>
+	      <div class="modal-body">
+	        XL RBT 1818 - adalah layanan Ring Back Tone dari XL untuk memilih nada sambung yang akan diperdengarkan kepada semua penelpon
+	        (baik dari pelanggan XL maupun bukan pelanggan XL).<br /><br />
+	        
+	        Layanan ini dapat digunakan oleh seluruh pelanggan XL, maupun Axis.<br /><br />
+	        
+	        Tersedia tipe layanan XL RBT 1818 yang dapat Anda pilih:<br /><br />
+	        
+	        <b>Default (SMS I Life in Hand)</b><br />
+	        Memperdengarkan lagu yang sama ke semua penelpon.<br /><br />
+	        
+	        <b>JukeBox (SMS)</b><br />
+	        Fitur terbaru dari XL RBT 1818 dimana pelanggan dapat menyimpan sampai dengan 5 RBT dan akan diputar secara random (1 lagu default dan 4 lagu JukeBox)
+	      </div>
+	      <div class="modal-footer">
+	        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+	      </div>
+	    </div>
+	  </div>
+	</div><!-- /.modal end -->
+	
+	<!-- Modal Token
+	================================================== -->
+	<div class="modal fade" id="myModalToken" tabindex="-1" role="dialog" aria-labelledby="myModalTokenLabel">
+	  <div class="modal-dialog" role="document">
+	    <div class="modal-content">
+	      <div class="modal-header">
+	        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+	        <h4 class="modal-title" id="myModalTokenLabel">Token</h4>
+	      </div>
+	      <div class="modal-body">
+	        <!-- modal body for token --> 
+	      </div>
+	      <div class="modal-footer">
+	        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+	      </div>
+	    </div>
+	  </div>
+	</div><!-- /.modal end -->
+		
+	<div class="container"><p>&nbsp;</p></div>
+	<div class="container">
+	  <!-- FOOTER -->
+	  <footer>
+	  <hr/>
+	  <p class="pull-right"><a href="javascript:void(0);" id="scroll" title="Scroll to Top" style="display: none;">Top<span></span></a></p>
+	  	<div class="row"> 
+	    	<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2">
+	        	<p><a href="http://xl.co.id"><img th:src="@{/img/logo-xl.png}" class="pull-left img-responsive" /></a></p>
+	        </div>
+	        <div class="col-lg-5 col-md-5 col-sm-5 col-xs-5">            	
+	        	<p>&copy; 2017 PT. RealNetworks Indonesia.<!-- &middot; <a href="#">Privacy</a> &middot; <a href="#">Terms</a> --> </p>
+	            <p class="pull-left"><small style="color:#AAA">Follow us on:</small><br/><a href="https://www.facebook.com/xlrbt/?ref=all_category_pyml" onclick="ga('send', 'social', 'Facebook', 'Click', 'https://www.facebook.com/xlrbt/?ref=all_category_pyml');"><img th:src="@{/img/facebook.png}" width="30" height="30" /></a>&nbsp;&nbsp;&nbsp;<a href="https://twitter.com/xlrbt1818" onclick="ga('send', 'social', 'Twitter', 'Click', 'https://twitter.com/xlrbt1818');"><img th:src="@{/img/twitter.png}" width="30" height="30" /></a></p>
+	        </div>
+	    </div>    
+	  </footer>
+	</div><!-- /.container -->
+	
+	<script type="text/javascript" src="webjars/jquery/1.11.1/jquery.min.js"></script>
+	<script type="text/javascript" src="webjars/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+	<script type="text/javascript" src="webjars/jquery-validation/1.16.0/jquery.validate.min.js"></script>
+	<script type="text/javascript" src="webjars/jquery-validation/1.16.0/additional-methods.min.js"></script>
+	
+	<script type="text/javascript" th:inline="javascript">
+		//start set default img not found
+		//$('img').error(function() {
+		//	  $(this).attr('src', "/mobileweb/img/rbt.png") 
+		//});//end set default img not found
+		
+		//start button scroll to top
+		$(document).ready(function(){ 
+		    $(window).scroll(function(){ 
+		        if ($(this).scrollTop() > 100) { 
+		            $('#scroll').fadeIn(); 
+		        } else { 
+		            $('#scroll').fadeOut(); 
+		        } 
+		    }); 
+		    $('#scroll').click(function(){ 
+		        $("html, body").animate({ scrollTop: 0 }, 600); 
+		        return false; 
+		    }); 
+		});//end button scroll to top
+				
+		//start set value form modal
+		$('#myModal').on('show.bs.modal', function (event) {
+		  var button = $(event.relatedTarget) // Button that triggered the modal
+		  var mdname = button.data('name') // Extract info from data-* attributes
+		  var mdartist = button.data('artist')
+		  var mdtitle = button.data('title')
+		  var mdartist_short = button.data('artist_short')
+		  var mdtitle_short = button.data('title_short')
+		  var mdmcode = button.data('mcode')
+		  var mdvcode = button.data('vcode')
+		  var mdimg = button.data('img')
+		  var mdsound = button.data('sound')
+		  var mdfree = button.data('free')
+		  var md5k = button.data('5k')
+		  var md3k = button.data('3k')
+		  var md2k = button.data('2k')
+		  var md1k = button.data('1k')
+		  var mdpurch_type = button.data('purch_type')
+		  // If necessary, you could initiate an AJAX request here (and then do the updating in a callback).
+		  // Update the modal's content. We'll use jQuery here, but you could use a data binding library or other methods instead.
+		  var modal = $(this)
+		  modal.find('.modal-body .img-thumbnail').attr('src',mdimg)
+		  modal.find('.modal-body .img-thumbnail').attr('alt',mdartist)
+		  modal.find('.modal-body .form-group .detailname').val(mdname)
+		  modal.find('.modal-body .form-group .artist').val(mdartist)
+		  modal.find('.modal-body .form-group .title').val(mdtitle)
+		  modal.find('.modal-body .form-group .artist_short').val(mdartist_short)
+		  modal.find('.modal-body .form-group .title_short').val(mdtitle_short)
+		  modal.find('.modal-body .form-group .mcode').val(mdmcode)
+		  modal.find('.modal-body .form-group .vcode').val(mdvcode)
+		  modal.find('.modal-body .form-group .songimg').val(mdimg)
+		  modal.find('.modal-body .form-group .songsound').val(mdsound)
+		  modal.find('.modal-body .form-group .kd_free').val(mdfree)
+		  modal.find('.modal-body .form-group .kd_5k').val(md5k)
+		  modal.find('.modal-body .form-group .kd_3k').val(md3k)
+		  modal.find('.modal-body .form-group .kd_2k').val(md2k)
+		  modal.find('.modal-body .form-group .kd_1k').val(md1k)	
+		  modal.find('.modal-body .form-group .purch_type').val(mdpurch_type)
+		  
+		  modal.find('.modal-body #imgartist').text(mdartist)
+		  modal.find('.modal-body #imgtitle').text(mdtitle)
+		  //modal.find('.modal-body #pic').attr('data-sound',mdsound)
+		  
+		  modal.find('.modal-body .form-group #buysubmit').off().on('click', ga('send', 'event', 'Song', 'clickbuy', mdsound))
+		  modal.find('.modal-body #pic').off().on('click', function(){changeImage(mdsound)})
+		  
+		  if([[${c_msisdn}]] == "0" || [[${c_msisdn}]] == "" || [[${c_msisdn}]] == " " || [[${c_msisdn}]] == null){
+			  //not set
+		  }else{
+			  modal.find('.modal-body .form-group .form-control').val([[${c_msisdn}]])
+			  $('.form-control').prop('readonly', true);
+		  }
+		  
+		  ga('send', 'event', 'Song', 'show', mdsound);
+		})//end set value form modal
+						
+		
+		var audio = new Audio();
+		var pathimg = [[@{/img/}]];
+		var imgsrc = "pause.png";
+		
+		function changeImage(filesound)  {			
+			audio.src = filesound;		
+						
+			if(imgsrc == "pause.png"){				
+				document.images["pic"].src = pathimg + "pause.png";
+				imgsrc = "play.png";	
+				audio.play();	
+				//console.log("masuk img pause");
+			}else{
+				document.images["pic"].src = pathimg + "play.png";
+				imgsrc = "pause.png";				
+				audio.pause();
+				audio.currentTime = 0.0;
+				//console.log("masuk img play");
+				ga('send', 'event', 'Song', 'play', filesound);
+			}			
+		}
+		
+		$('#myModal').on('hidden.bs.modal', function () {
+			//console.log("close modal");
+			audio.pause();
+			audio.currentTime = 0.0;
+			document.images["pic"].src = pathimg + "play.png";
+			imgsrc = "pause.png";
+		})
+		
+		$('.overlaythumbnail').hover(
+	        function(){
+	            $(this).find('.overlaycaption').fadeIn(250); //.fadeIn(250)
+	        },
+	        function(){
+	            $(this).find('.overlaycaption').fadeOut(250); //.fadeOut(205)
+	        }
+	    ); 		
+						
+		$(function(){
+			$('#subscribe-form').validate({	            
+				messages: {
+					msisdn: {						
+						minlength:'min 8 char',
+						maxlength:'max 20 char',
+						required:'Please input msisdn',
+						number:'Please input numeric only'
+					}
+			    },
+			    rules: {
+			        msisdn: {
+			            minlength: 8,
+			            maxlength: 20,
+			            required: true,
+			            number: true
+			        }
+			    },			    
+			    highlight: function(element) {
+			        $(element).closest('.form-group').addClass('has-error');
+			    },
+			    unhighlight: function(element) {
+			        $(element).closest('.form-group').removeClass('has-error');
+			    },
+			    errorElement: 'span',
+			    errorClass: 'help-block',
+			    errorPlacement: function(error, element) {
+			        if(element.parent('.form-control').length) {
+			            error.insertAfter(element.parent());
+			        } else {
+			            error.insertAfter(element);
+			        }
+			    },
+			    submitHandler:function(element){
+			    	if([[${c_msisdn}]] == "0" || [[${c_msisdn}]] == "" || [[${c_msisdn}]] == " " || [[${c_msisdn}]] == null){
+			    		$.ajax({
+			                url: [[@{/token}]],//$(element).attr("action"),
+			                type: 'POST',
+			                data: $(element).serializeArray(),
+			                success: function(data){
+			                	$('#myModalToken .modal-body').html(data);
+			                    $("#myModal").modal('hide'); 
+			                    $('#myModalToken').modal('show');   
+			                },
+			                error: function(jqXHR, status, error){
+		                		alert("subscribe-form error... "+ status + ": " + error);
+		                	}
+			            });/**/
+			    	}else{
+			    		$(element).attr("method","POST");
+				    	element.submit();				    	
+			    	}
+			    }
+        	});
+	    }); 
+		
+		$('#myModalSuccess').modal('show')		
+	</script>
+</div>

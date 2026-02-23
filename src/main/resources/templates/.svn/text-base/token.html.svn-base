@@ -1,0 +1,29 @@
+<div class="tokenbody">
+   <center><img th:src="@{/img/rbt.png}" id="logoRBT" width="100" height="100" class="img-responsive" /></center>	
+   <span>Beli Via SMS, ketik: </span><span th:text="${mcode}"></span><br /><span>Kirim ke 1818 <br />melalui nomor XL / Axis anda</span> 
+</div>
+   <!--<h3>Silahkan masukan token yang <br />dikirimkan melalui nomor <br />XL / Axis anda</h3>              	       
+<form id="token-form" method="POST" th:attr="action=@{/buy}">  
+    <div class="form-group">                      
+      <input type="text" name="token" placeholder="token anda" class="form-control" />
+      <input type="hidden" class="msisdn" name="msisdn" th:value="${msisdn}" />
+      <input type="hidden" class="detailname" name="detailname" th:value="${detailname}" />
+      <input type="hidden" class="artist" name="artist" th:value="${artist}" />
+      <input type="hidden" class="title" name="title" th:value="${title}" />
+      <input type="hidden" class="artist_short" name="artist_short" th:value="${artist_short}" />
+      <input type="hidden" class="title_short" name="title_short" th:value="${title_short}" />
+      <input type="hidden" class="mcode" name="mcode" th:value="${mcode}" /> 
+      <input type="hidden" class="vcode" name="vcode" th:value="${vcode}" />   
+      <input type="hidden" class="songimg" name="songimg" th:value="${songimg}" />
+      <input type="hidden" class="songsound" name="songsound" th:value="${songsound}" />
+      <input type="hidden" class="kd_free" name="kd_free" th:value="${kd_free}" />
+      <input type="hidden" class="kd_5k" name="kd_5k" th:value="${kd_4k}" />
+      <input type="hidden" class="kd_3k" name="kd_3k" th:value="${kd_3k}" />
+      <input type="hidden" class="kd_2k" name="kd_2k" th:value="${kd_2k}" />
+      <input type="hidden" class="kd_1k" name="kd_1k" th:value="${kd_1k}" />   
+      <input type="hidden" class="purch_type" name="purch_type" th:value="${purch_type}" />                  
+    </div>
+    
+    <button id="buysubmit" type="submit" class="btn btn-lg btn-warning" data-toggle="modal">Lanjut</button>
+</form>-->     
+  

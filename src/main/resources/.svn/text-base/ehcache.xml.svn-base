@@ -1,0 +1,92 @@
+<ehcache xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		 xsi:noNamespaceSchemaLocation="ehcache.xsd">
+	<cache name="Config"
+		   maxEntriesLocalHeap="100"
+		   timeToLiveSeconds="600"
+		   statistics="true"
+		   overflowToDisk="false">
+	</cache>
+	<cache name="ConfigAll"
+		   maxEntriesLocalHeap="100"
+		   timeToLiveSeconds="600"
+		   statistics="true"
+		   overflowToDisk="false">
+	</cache>
+	<!-- ListSong, map header-id to all clip (WEBMOBILE_MENU)-->
+	<cache name="ListSong"
+		   maxEntriesLocalHeap="50"
+		   timeToLiveSeconds="3600"
+		   statistics="true"
+		   overflowToDisk="false">
+	</cache>
+	<!-- InfoPemenang, map header-id to InfoPemenang (WEBMOBILE_MENU)-->
+	<cache name="InfoPemenang"
+		   maxEntriesLocalHeap="50"
+		   timeToLiveSeconds="3600"
+		   statistics="true"
+		   overflowToDisk="false">
+	</cache>
+	<!-- FAQ, map header-id to Faq (WEBMOBILE_MENU)-->
+	<cache name="FAQ"
+		   maxEntriesLocalHeap="50"
+		   timeToLiveSeconds="3600"
+		   statistics="true"
+		   overflowToDisk="false">
+	</cache>
+	<!-- ListmenuPageable, map header-id to clip list with paging (WEBMOBILE_MENU)-->
+	<cache name="ListmenuPageable"
+		   maxEntriesLocalHeap="500"
+		   timeToLiveSeconds="3600"
+		   statistics="true"
+		   overflowToDisk="false">
+	</cache>
+	<!-- topSong, cache TOP N clip list-->
+	<cache name="topSong"
+		   maxEntriesLocalHeap="1"
+		   timeToLiveSeconds="3600"
+		   statistics="true"
+		   overflowToDisk="false">
+	</cache>
+	<!-- newSong, cache NEW N clip list-->
+	<cache name="newSong"
+		   maxEntriesLocalHeap="1"
+		   timeToLiveSeconds="3600"
+		   statistics="true"
+		   overflowToDisk="false">
+	</cache>	
+	<!-- songDiscover, cache GENRE based top N clip list -->
+	<cache name="songDiscover"
+		   maxEntriesLocalHeap="50"
+		   timeToLiveSeconds="3600"
+		   statistics="true"
+		   overflowToDisk="false">
+	</cache>
+	<!-- songPageable, cache TOP/NEW/GENRE based clip list with paging -->
+	<cache name="songPageable"
+		   maxEntriesLocalHeap="500"
+		   timeToLiveSeconds="3600"
+		   statistics="true"
+		   overflowToDisk="false">
+	</cache>
+	<!-- songSearch, cache search result -->
+	<cache name="songSearch"
+		   maxEntriesLocalHeap="500"
+		   timeToLiveSeconds="600"
+		   statistics="true"
+		   overflowToDisk="false">
+	</cache>
+	<!-- WhiteListIpCache, cache whitelist IP for msisdn forwarding -->
+	<cache name="WhiteListIpCache"
+		   maxEntriesLocalHeap="1000"
+		   timeToLiveSeconds="3600"
+		   statistics="true"
+		   overflowToDisk="false">
+	</cache>
+	<!-- GenreName, cache genre name-->
+	<cache name="GenreName"
+		   maxEntriesLocalHeap="50"
+		   timeToLiveSeconds="3600"
+		   statistics="true"
+		   overflowToDisk="false">
+	</cache>
+</ehcache>

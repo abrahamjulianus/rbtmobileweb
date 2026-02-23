@@ -1,0 +1,78 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org">
+<head lang="en" th:replace="support/header :: header"> </head>
+<body>
+
+<div lang="en" th:replace="support/navbar :: navbar"> </div>
+
+<div class="container">
+	<div class="panel panel-info">
+		<div class="panel-heading"><h3 th:text="${head}"></h3></div>
+ 		<div class="panel-body">		 
+			<div class="row">
+			  <div class="col-lg-12">                    
+			    <div class="row">
+			      <div class="col-xs-5 col-sm-4 col-md-3 col-lg-2" th:each="song,iterStat : ${page.getContent()}">
+			      <div class="thumbnail">
+			        <a href="#myModal" data-toggle="modal" th:attr="data-artist=${song.detailArtist},data-title=${song.detailTitle},data-artist_short=${song.detailArtist_short},data-title_short=${song.detailTitle_short},data-mcode=${song.detailMcode},data-vcode=${song.detailVcode},data-img=${song.pathImg},data-sound=${song.pathSong},data-purch_type=${song.detailPurc}" th:attrappend="__${song.detailAttr}__"><img width="200" height="200" class="img-responsive" th:src="${song.pathImg}" th:attr="alt=${iterStat.index}" onerror="this.src='/mobileweb/img/rbt.png'" /></a>
+			        <div class="titleartist">
+			        	<b><span class="artist" th:text="${song.detailArtist_short}"></span></b><br />
+				  		<span th:text="${song.detailTitle_short}"></span>
+			      	</div>
+			      </div>
+			      </div>
+			    </div>
+			  </div><!-- /.col-lg-12 -->
+			         
+			</div> <!--/.row -->
+	       
+			<nav aria-label="Page navigation" class="text-center">
+			    <ul class="pagination">
+				    <li th:class="${page.firstPage}? 'disabled' : ''">
+						<span th:if="${page.firstPage}">&larr; First</span>
+						<a th:if="${not page.firstPage}" th:href="@{${page.url}(page.page=1)}">&larr; First</a><!--th:href="@{${page.url}(page.page=1,page.size=${page.size})}" -->
+					</li>
+					<li th:class="${page.hasPreviousPage}? '' : 'disabled'">
+						<span th:if="${not page.hasPreviousPage}">&laquo;</span>
+						<a th:if="${page.hasPreviousPage}" th:href="@{${page.url}(page.page=${page.number-1})}" title="Go to previous page">&laquo;</a><!-- th:href="@{${page.url}(page.page=${page.number-1},page.size=${page.size})}" -->
+					</li>
+					<li th:each="item : ${page.items}" th:class="${item.current}? 'active' : ''">
+						<span th:if="${item.current}" th:text="${item.number}">1</span>
+						<a th:if="${not item.current}" th:href="@{${page.url}(page.page=${item.number})}"><span th:text="${item.number}">1</span></a><!-- th:href="@{${page.url}(page.page=${item.number},page.size=${page.size})}" -->
+					</li>
+					<li th:class="${page.hasNextPage}? '' : 'disabled'">
+						<span th:if="${not page.hasNextPage}">&raquo;</span>
+						<a th:if="${page.hasNextPage}" th:href="@{${page.url}(page.page=${page.number+1})}" title="Go to next page">&raquo;</a><!-- th:href="@{${page.url}(page.page=${page.number+1},page.size=${page.size})}" -->
+					</li>
+					<li th:class="${page.lastPage}? 'disabled' : ''">
+						<span th:if="${page.lastPage}">Last &rarr;</span>
+						<a th:if="${not page.lastPage}" th:href="@{${page.url}(page.page=${page.totalPages})}">Last &rarr;</a><!-- th:href="@{${page.url}(page.page=${page.totalPages},page.size=${page.size})}" -->
+					</li>
+					
+			    
+			    <!--<li>
+			      <a href="#" aria-label="Previous">
+			        <span aria-hidden="true">&laquo;</span>
+			      </a>
+			    </li>
+			    <li><a href="#">1</a></li>
+			    <li><a href="#">2</a></li>
+			    <li><a href="#">3</a></li>
+			    <li><a href="#">4</a></li>
+			    <li><a href="#">5</a></li>
+			    <li>
+			      <a href="#" aria-label="Next">
+			        <span aria-hidden="true">&raquo;</span>
+			      </a>
+			    </li>-->
+			    </ul>
+			</nav>
+		</div>
+	</div>
+</div>
+<!-- /.container -->
+	
+
+<div lang="en" th:replace="support/footer :: footer"> </div>
+</body>
+</html>

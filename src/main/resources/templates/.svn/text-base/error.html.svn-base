@@ -1,0 +1,21 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org">
+<head lang="en" th:replace="support/header :: header"> </head>
+<body>
+
+<div lang="en" th:replace="support/navbar :: navbar"> </div>
+    
+<div class="container">
+	<div class="starter-template">
+		<h2><span th:text="${status=='null'}?'':${status}"></span></h2>
+		<!--<span th:text="${error=='null'}?'':${error}"></span>
+		<span th:text="${ex=='null'}?'':${ex}"></span>
+		--><br />
+		<h3 th:text="${message}"></h3><br /><br /><br /><br /><br /><br /><br /><br /><br /><br />
+	</div>
+</div>
+<!-- /.container -->
+
+<div lang="en" th:replace="support/footer :: footer"> </div>	
+</body>
+</html>

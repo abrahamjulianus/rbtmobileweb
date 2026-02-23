@@ -1,0 +1,38 @@
+<div th:fragment="navbar">
+<!-- navbar
+    ================================================== -->
+    <nav class="navbar navbar-inverse navbar-fixed-top">
+      <div class="container">
+        <!-- Brand and toggle get grouped for better mobile display -->
+        <div class="navbar-header">
+          <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-expanded="false">
+            <span class="sr-only">navbar</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+          <a class="navbar-brand" th:href="@{/}"><img th:src="@{/img/logo-rbt.png}" width="50" height="50" class="img-responsive" alt="RBT" /></a>
+        </div>
+    
+        <!-- Collect the nav links, forms, and other content for toggling -->
+        <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+          <ul class="nav navbar-nav">
+            <!--<li class="active"><a href="#">Link <span class="sr-only">(current)</span></a></li>-->
+            <li th:attr="class=${name=='Discover'}?'active':''"><a th:href="@{/discover}"><b>Discover</b></a></li>
+            <!--<li th:attr="class=${name=='Gratis'}?'active':''"><a th:href="@{/listmenu?id=2}">RBT Gratis</a></li>-->
+            <li th:attr="class=${name=='Promo'}?'active':''"><a th:href="@{/promo}"><b>Promo</b></a></li>
+            <li th:attr="class=${name=='Info'}?'active':''"><a href="#myModalInfo" data-toggle="modal" onclick="ga('send', 'event', 'Info', 'Info RBT', '#myModalInfo');"><b>Info</b></a></li>
+            <li th:attr="class=${name=='FAQ'}?'active':''"><a th:href="@{/faq}"><b>FAQ</b></a></li>
+          </ul>
+          <form class="navbar-form navbar-right" method="post" th:attr="action=@{/search}">
+            <div class="form-group input-group">
+              <span class="input-group-addon" id="basic-addon1"><img th:src="@{/img/icon-search-grey.png}" width="10" height="10" /></span>
+              <input name="search" id="search" type="text" class="form-control" placeholder="Search..." />              
+            </div>
+          </form>          
+        </div><!-- /.navbar-collapse -->
+      </div><!-- /.container -->
+    </nav><!-- /.navbar end-->
+
+	<div class="container"><p style="height:45px">&nbsp;</p></div>
+</div>

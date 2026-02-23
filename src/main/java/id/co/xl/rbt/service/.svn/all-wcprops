@@ -1,0 +1,59 @@
+K 25
+svn:wc:ra_dav:version-url
+V 72
+/svn/rbt/!svn/ver/1825/rbt.mobile.web/src/main/java/id/co/xl/rbt/service
+END
+SongService.java
+K 25
+svn:wc:ra_dav:version-url
+V 89
+/svn/rbt/!svn/ver/1840/rbt.mobile.web/src/main/java/id/co/xl/rbt/service/SongService.java
+END
+KeyEncodeService.java
+K 25
+svn:wc:ra_dav:version-url
+V 94
+/svn/rbt/!svn/ver/1773/rbt.mobile.web/src/main/java/id/co/xl/rbt/service/KeyEncodeService.java
+END
+BuyService.java
+K 25
+svn:wc:ra_dav:version-url
+V 88
+/svn/rbt/!svn/ver/1870/rbt.mobile.web/src/main/java/id/co/xl/rbt/service/BuyService.java
+END
+AuthService.java
+K 25
+svn:wc:ra_dav:version-url
+V 89
+/svn/rbt/!svn/ver/1783/rbt.mobile.web/src/main/java/id/co/xl/rbt/service/AuthService.java
+END
+MenuDataService.java
+K 25
+svn:wc:ra_dav:version-url
+V 93
+/svn/rbt/!svn/ver/1844/rbt.mobile.web/src/main/java/id/co/xl/rbt/service/MenuDataService.java
+END
+HttpAdapter.java
+K 25
+svn:wc:ra_dav:version-url
+V 89
+/svn/rbt/!svn/ver/1772/rbt.mobile.web/src/main/java/id/co/xl/rbt/service/HttpAdapter.java
+END
+PageWrapper.java
+K 25
+svn:wc:ra_dav:version-url
+V 89
+/svn/rbt/!svn/ver/1760/rbt.mobile.web/src/main/java/id/co/xl/rbt/service/PageWrapper.java
+END
+ConfigService.java
+K 25
+svn:wc:ra_dav:version-url
+V 91
+/svn/rbt/!svn/ver/1775/rbt.mobile.web/src/main/java/id/co/xl/rbt/service/ConfigService.java
+END
+Validator.java
+K 25
+svn:wc:ra_dav:version-url
+V 87
+/svn/rbt/!svn/ver/1825/rbt.mobile.web/src/main/java/id/co/xl/rbt/service/Validator.java
+END

@@ -1,0 +1,29 @@
+{
+  "hints": [],
+  "groups": [
+    {
+      "sourceType": "id.co.xl.rbt.config.MultipleDBConfig",
+      "name": "spring.datasource",
+      "sourceMethod": "public javax.sql.DataSource crbtDataSource() ",
+      "type": "javax.sql.DataSource"
+    },
+    {
+      "sourceType": "id.co.xl.rbt.config.MultipleDBConfig",
+      "name": "spring.ds_rbtuser",
+      "sourceMethod": "public javax.sql.DataSource rbtuserDataSource() ",
+      "type": "javax.sql.DataSource"
+    },
+    {
+      "sourceType": "id.co.xl.rbt.config.WhitelistIpMsisdnHeaderConfig",
+      "name": "whitelist_msisdn_header",
+      "type": "id.co.xl.rbt.config.WhitelistIpMsisdnHeaderConfig"
+    }
+  ],
+  "properties": [
+    {
+      "sourceType": "id.co.xl.rbt.config.WhitelistIpMsisdnHeaderConfig",
+      "name": "whitelist_msisdn_header.ips",
+      "type": "java.util.List<java.lang.String>"
+    }
+  ]
+}

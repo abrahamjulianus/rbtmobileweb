@@ -1,0 +1,90 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org">
+<head lang="en" th:replace="support/header :: header"> </head>
+<body>
+
+<div lang="en" th:replace="support/navbar :: navbar"> </div>	
+
+<div class="container">
+  	<div class="panel panel-info">
+        <div class="panel-heading"><h3>DISCOVER</h3></div>
+      	<div class="panel-body">		      
+	      <div class="row">
+	      	<div class="col-lg-11">          
+		        <h2 class="page-header"><span th:text="${head1}"></span><span class="pull-right"><a th:href="@{/listsong(hd=${param1})}" class="btn btn-primary btn-large">more &raquo;</a></span></h2> 
+		        <div class="row">
+		          <div class="col-sm-3 col-xs-3" th:each="listsong1,iterStat : ${list1}">
+		            <div class="thumbnail">
+			            <a href="#myModal" data-toggle="modal" th:attr="data-artist=${listsong1.singer},data-title=${listsong1.clip_name},data-artist_short=${listsong1.singer_short},data-title_short=${listsong1.clip_name_short},data-mcode=${listsong1.mcode},data-vcode=${listsong1.vcode},data-img=${listsong1.pathImg},data-sound=${listsong1.pathSong}"><img width="200" height="200" class="img-responsive" th:src="${listsong1.pathImg}" th:attr="alt=${iterStat.index}" onerror="this.src='/mobileweb/img/rbt.png'" /></a>
+			            <div class="titleartist">
+			            	<b><span class="artist" th:text="${listsong1.singer_short}"></span></b><br /><!-- <h5 th:text="${listsong1.singer}"></h5> -->
+					  		<span th:text="${listsong1.clip_name_short}"></span>
+					  	</div>
+				  	</div>
+		          </div>
+		        </div>
+		  	</div><!-- /.col-lg-11 -->
+			<div class="col-lg-11">          
+		        <h2 class="page-header"><span th:text="${head2}"></span><span class="pull-right"><a th:href="@{/listsong(hd=${param2})}" class="btn btn-primary btn-large">more &raquo;</a></span></h2> 
+		        <div class="row">
+		          <div class="col-sm-3 col-xs-3" th:each="listsong2,iterStat : ${list2}">
+		            <div class="thumbnail">
+			            <a href="#myModal" data-toggle="modal" th:attr="data-artist=${listsong2.singer},data-title=${listsong2.clip_name},data-artist_short=${listsong2.singer_short},data-title_short=${listsong2.clip_name_short},data-mcode=${listsong2.mcode},data-vcode=${listsong2.vcode},data-img=${listsong2.pathImg},data-sound=${listsong2.pathSong}"><img width="200" height="200" class="img-responsive" th:src="${listsong2.pathImg}" th:attr="alt=${iterStat.index}" onerror="this.src='/mobileweb/img/rbt.png'" /></a>
+			            <div class="titleartist">
+			            	<b><span class="artist" th:text="${listsong2.singer_short}"></span></b><br /><!-- <h5 th:text="${listsong2.singer}"></h5> -->
+					  		<span th:text="${listsong2.clip_name_short}"></span>
+				  		</div>
+				  	</div>
+		          </div>
+		        </div>
+		  	</div><!-- /.col-lg-11 -->
+			<div class="col-lg-11">          
+		        <h2 class="page-header"><span th:text="${head3}"></span><span class="pull-right"><a th:href="@{/listsong(hd=${param3})}" class="btn btn-primary btn-large">more &raquo;</a></span></h2> 
+		        <div class="row">
+		          <div class="col-sm-3 col-xs-3" th:each="listsong3,iterStat : ${list3}">
+		            <div class="thumbnail">
+		            	<a href="#myModal" data-toggle="modal" th:attr="data-artist=${listsong3.singer},data-title=${listsong3.clip_name},data-artist_short=${listsong3.singer_short},data-title_short=${listsong3.clip_name_short},data-mcode=${listsong3.mcode},data-vcode=${listsong3.vcode},data-img=${listsong3.pathImg},data-sound=${listsong3.pathSong}"><img width="200" height="200" class="img-responsive" th:src="${listsong3.pathImg}" th:attr="alt=${iterStat.index}" onerror="this.src='/mobileweb/img/rbt.png'" /></a>
+			            <div class="titleartist">
+			            	<b><span class="artist" th:text="${listsong3.singer_short}"></span></b><br /><!-- <h5 th:text="${listsong3.singer}"></h5> -->
+			  				<span th:text="${listsong3.clip_name_short}"></span>
+		  				</div>
+				  	</div>
+		          </div>
+		        </div>
+		  	</div><!-- /.col-lg-11 -->
+		  	<div class="col-lg-11">          
+		        <h2 class="page-header"><span th:text="${head4}"></span><span class="pull-right"><a th:href="@{/listsong(hd=${param4})}" class="btn btn-primary btn-large">more &raquo;</a></span></h2> 
+		        <div class="row">
+		          <div class="col-sm-3 col-xs-3" th:each="listsong4,iterStat : ${list4}">
+		            <div class="thumbnail">
+			            <a href="#myModal" data-toggle="modal" th:attr="data-artist=${listsong4.singer},data-title=${listsong4.clip_name},data-artist_short=${listsong4.singer_short},data-title_short=${listsong4.clip_name_short},data-mcode=${listsong4.mcode},data-vcode=${listsong4.vcode},data-img=${listsong4.pathImg},data-sound=${listsong4.pathSong}"><img width="200" height="200" class="img-responsive" th:src="${listsong4.pathImg}" th:attr="alt=${iterStat.index}" onerror="this.src='/mobileweb/img/rbt.png'" /></a>
+			            <div class="titleartist">
+				            <b><span class="artist" th:text="${listsong4.singer_short}"></span></b><br /><!-- <h5 th:text="${listsong4.singer}"></h5> -->
+						  	<span th:text="${listsong4.clip_name_short}"></span>
+					  	</div>
+				  	</div>
+		          </div>
+		        </div>
+		  	</div><!-- /.col-lg-11 -->
+		  	<div class="col-lg-11">          
+		        <h2 class="page-header"><span th:text="${head5}"></span><span class="pull-right"><a th:href="@{/listsong(hd=${param5})}" class="btn btn-primary btn-large">more &raquo;</a></span></h2> 
+		        <div class="row">
+		          <div class="col-sm-3 col-xs-3" th:each="listsong5,iterStat : ${list5}">
+		            <div class="thumbnail">
+		            	<a href="#myModal" data-toggle="modal" th:attr="data-artist=${listsong5.singer},data-title=${listsong5.clip_name},data-artist_short=${listsong5.singer_short},data-title_short=${listsong5.clip_name_short},data-mcode=${listsong5.mcode},data-vcode=${listsong5.vcode},data-img=${listsong5.pathImg},data-sound=${listsong5.pathSong}"><img width="200" height="200" class="img-responsive" th:src="${listsong5.pathImg}" th:attr="alt=${iterStat.index}" onerror="this.src='/mobileweb/img/rbt.png'" /></a>
+			            <div class="titleartist">
+				            <b><span class="artist" th:text="${listsong5.singer_short}"></span></b><br /><!-- <h5 th:text="${listsong5.singer}"></h5> -->
+						  	<span th:text="${listsong5.clip_name_short}"></span>
+					  	</div>
+				  	</div>
+		          </div>
+		        </div>
+		  	</div><!-- /.col-lg-11 -->         
+		</div> <!--/.row -->                
+       </div>
+	</div>
+</div>
+
+<div lang="en" th:replace="support/footer :: footer"> </div>
+</body>
+</html>

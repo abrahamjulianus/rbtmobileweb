@@ -1,0 +1,226 @@
+/* GLOBAL STYLES
+-------------------------------------------------- */
+/* Padding below the footer and lighter body text */
+
+body {
+  padding-bottom: 40px;
+  /* Permalink - use to edit and share this gradient: http://colorzilla.com/gradient-editor/#1e5799+0,7db9e8+100&1+0,1+25,0.7+54,0+100;Blue+to+Transparent+Sharp */
+	background: -moz-linear-gradient(top, rgba(11,111,143,1) 0%, rgba(89,190,203,0.7) 54%, rgba(68,195,207,0) 100%); /* FF3.6-15 */
+	background: -webkit-linear-gradient(top, rgba(11,111,143,1) 0%, rgba(89,190,203,0.7) 54%, rgba(68,195,207,0) 100%); /* Chrome10-25,Safari5.1-6 */
+	background: linear-gradient(to bottom, rgba(11,111,143,1) 0%, rgba(89,190,203,0.7) 54%, rgba(68,195,207,0) 100%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+	filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#0b6f8f', endColorstr='#0044c3cf',GradientType=0 ); /* IE6-9 */
+}
+
+
+/* CUSTOMIZE THE NAVBAR
+-------------------------------------------------- */
+
+/* Special class on .container surrounding .navbar, used for positioning it into place. */
+.navbar-wrapper {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 20;
+}
+
+/* Flip around the padding for proper display in narrow viewports */
+.navbar-wrapper > .container {
+  padding-right: 0;
+  padding-left: 0;
+}
+.navbar-wrapper .navbar {
+  padding-right: 15px;
+  padding-left: 15px;
+}
+.navbar-wrapper .navbar .container {
+  width: auto;
+}
+
+/* CUSTOMIZE THE CAROUSEL
+-------------------------------------------------- */
+.carousel-inner > .item > img {
+  position: relative;
+  top: 0;
+  left: 0;
+  min-width: 100%;
+}
+
+/* CUSTOMIZE THE thumbnail
+-------------------------------------------------- */
+.thumbnail {
+	border:0;
+  background: rgba(255,255,255,0);
+}
+
+.thumbnail > img {
+  min-width: 100%;
+}
+
+.thumbnail .caption {
+  padding: 80px;
+}
+
+.thumbnail .titleartist{
+  padding: 0;
+}
+
+.titleartist h5 {
+  margin-bottom: 0;
+}
+
+/*
+ * Placeholder image ideas
+ */
+
+.placeholders {
+  margin-bottom: 30px;
+  text-align: center;
+}
+.placeholders h5 {
+  margin-bottom: 0;
+}
+.placeholder {
+  margin-bottom: 20px;
+}
+.placeholder img {
+  display: inline-block;
+  border-radius: 50%;
+}
+
+.nav-tabs > li > a {
+	color: #E8E8E8;
+}
+
+
+/* CUSTOMIZE right menu
+-------------------------------------------------- */
+.rightmenu {
+	padding:10px;	
+}
+
+.overlaythumbnail {
+    overflow:hidden;
+}
+
+.overlaycaption {
+    position:absolute;
+    top:0;
+    right:32%;
+	left:0;/*32%;*/
+    /*background:rgba(192,192,192,0.3);*/
+    width:100%;
+    height:50%;
+    padding:10%;
+    display: none;
+    text-align:center;
+	vertical-align:middle;
+    color:#fff !important;
+    z-index:2;
+}
+
+/* Extra small devices (phones, less than 768px) 
+@media (max-width: 767px) {
+	.overlaycaption {
+		position:absolute;
+		top:0;
+		right:0;
+		left:0;		
+		height:50%;
+		padding:20%;
+		display: block;
+		text-align:center;
+		vertical-align:middle;
+		color:#fff !important;
+		z-index:2;
+	}
+}*/
+
+#scroll {
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    cursor:pointer;
+    width:50px;
+    height:50px;
+    background-color:#3498db;
+    text-indent:-9999px;
+    display:none;
+    -webkit-border-radius:60px;
+    -moz-border-radius:60px;
+    border-radius:60px
+}
+#scroll span {
+    position:absolute;
+    top:50%;
+    left:50%;
+    margin-left:-8px;
+    margin-top:-12px;
+    height:0;
+    width:0;
+    border:8px solid transparent;
+    border-bottom-color:#ffffff;
+}
+#scroll:hover {
+    background-color:#e74c3c;
+    opacity:1;filter:"alpha(opacity=100)";
+    -ms-filter:"alpha(opacity=100)";
+}
+
+.modal-body{
+    overflow-y: auto;
+}
+
+.tokenbody{
+	text-align: center;
+	position: inherit;	
+}
+
+@media (max-width: 767px) {
+	.overlaycaption {
+		position:absolute;
+	    top:0;
+	    right:32%;
+		left:0;/*32%;*/
+	    /*background:rgba(192,192,192,0.3);*/
+	    width:100%;
+	    height:50%;
+	    padding:10%;
+	    display: block;
+	    text-align:center;
+		vertical-align:middle;
+	    color:#fff !important;
+	    z-index:2;
+	}
+		
+	.titleartist {
+		font-size: x-small;
+	}
+	.titleartist .artist {
+		font-size: small;
+	}
+}
+@media (min-width: 768px) and (max-width: 991px) {
+	.titleartist {
+		font-size: x-small;
+	}
+	.titleartist .artist {
+		font-size: small;
+	}
+}
+@media (min-width: 992px) and (max-width: 1199px) {
+	.titleartist {
+		font-size: small;
+	}
+	.titleartist .artist {
+		font-size: medium;
+	}
+}
+@media (min-width: 1200px) {
+	.titleartist {
+		font-size: medium;
+	}
+	.titleartist .artist {
+		font-size: large;
+	}
+}

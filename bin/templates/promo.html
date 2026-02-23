@@ -1,0 +1,111 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org">
+<head lang="en" th:replace="support/header :: header"> </head>
+<body>
+
+<div lang="en" th:replace="support/navbar :: navbar"> </div>
+
+<div class="container">
+	<p>&nbsp;</p>
+	<ul class="nav nav-tabs nav-justified" role="tablist">
+	  <li role="presentation" class="active"><a href="#Program" aria-controls="Program" role="tab" data-toggle="tab"><span><b>RBT Berhadiah</b></span></a></li>
+	  <li role="presentation"><a href="#Infopemenang" aria-controls="Infopemenang" role="tab" data-toggle="tab" onclick="ga('send', 'event', 'Info', 'Info Pemenang', '#Infopemenang');"><span><b>Info Pemenang</b></span></a></li>
+	</ul>
+	
+	<!-- Tab panes -->
+	<div class="tab-content">
+	  <div role="tabpanel" class="tab-pane active" id="Program">
+	  <!-- <h1 class="page-header" th:text="${head}"></h1>  -->
+	  <!-- Carousel
+		================================================== -->
+		<div id="myCarousel" class="carousel slide" data-ride="carousel">
+		  <div class="carousel-inner" role="listbox">
+		    <div th:each="carousel,iterStat : ${listcarousel}" th:attr="class=${iterStat.index==0}?'item active':'item'">
+		      <div class="thumbnail">
+		      	<img th:src="${carousel.detailImg}" th:attr="alt=${carousel.detailName}" onerror="this.src='/mobileweb/img/rbt.png'" /> 
+		          <div class="caption">   
+		              <h4 th:text="${carousel.detailDesc}"></h4>          
+		              <p align="center"><a th:href="${carousel.detailType=='buy'}?'#myModal':@{'listmenu?'+${carousel.detailType}}" data-toggle="modal" class="btn btn-lg btn-primary" role="button" th:attr="data-name=${carousel.detailName},data-artist=${carousel.detailArtist},data-title=${carousel.detailTitle},data-artist_short=${carousel.detailArtist_short},data-title_short=${carousel.detailTitle_short},data-mcode=${carousel.detailMcode},data-vcode=${carousel.detailVcode},data-img=${carousel.pathImg},data-sound=${carousel.pathSong}" th:attrappend="__${carousel.detailAttr}__">Mau</a></p>
+		          </div> 
+		      </div>
+		    </div>
+		  </div>
+		  <a class="left carousel-control" href="#myCarousel" role="button" data-slide="prev">
+		    <span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>
+		    <span class="sr-only">Previous</span>
+		  </a>
+		  <a class="right carousel-control" href="#myCarousel" role="button" data-slide="next">
+		    <span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span>
+		    <span class="sr-only">Next</span>
+		  </a>
+		</div><!-- /.carousel -->  
+	  </div>
+	  <div role="tabpanel" class="tab-pane" id="Infopemenang">
+	  	<p>&nbsp;</p>         
+		<div class="row">
+			<div class="col-sm-2 col-xs-3" th:each="info,iterStat : ${listinfopemenang}">
+			<div class="thumbnail">
+			  <a href="#modalInfoPemenang" data-toggle="modal" th:attr="alt=${info.detailName},data-program=${info.detailName},data-winner=${info.detailDesc},data-img=${info.detailImg}"><img id="imgpemenang" width="200" height="200" th:src="${info.detailImg}" th:attr="alt=${iterStat.index}" onerror="this.src='/mobileweb/img/rbt.png'" /></a>
+			  <div class="titleartist">			  
+			  <span th:text="${info.detailName}"></span>
+			  </div>
+			</div>  
+			</div>					
+		</div>
+		<p>&nbsp;</p>  
+		<p>&nbsp;</p> 
+		<p>&nbsp;</p>  
+		<p>&nbsp;</p>  
+	  </div>
+	</div>
+  
+</div>
+	
+<!-- Modal InfoPemenang
+	================================================== -->
+	<div class="modal fade" id="modalInfoPemenang" tabindex="-1" role="dialog" aria-labelledby="modalInfoPemenangLabel">
+	  <div class="modal-dialog" role="document">
+	    <div class="modal-content">
+	      <div class="modal-header">
+	        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+	        <h4 class="modal-title" id="modalInfoPemenangLabel"> ... </h4>
+	      </div>
+	      <div class="modal-body">
+	         <div align="center"><img width="80%" height="80%" onerror="this.src='/mobileweb/img/rbt.png'" /></div>
+			 <p>&nbsp;</p>
+	         <span></span>
+	      </div>
+	      <div class="modal-footer">
+	        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+	      </div>
+	    </div>
+	  </div>
+	</div><!-- /.modal end -->
+	
+<div lang="en" th:replace="support/footer :: footer"> </div>
+
+<script>    
+    $(document).ready(function() {
+   	  $('#myCarousel').carousel({
+   	    pause: true,
+   	    interval: 80000,
+   	  });
+   	});
+    
+    $('#modalInfoPemenang').on('show.bs.modal', function (event) {
+   	  var button = $(event.relatedTarget) // Button that triggered the modal
+   	  var mdwinner = button.data('winner') // Extract info from data-* attributes
+   	  var mdprogram = button.data('program')
+   	  var mdimg = button.data('img')
+  	  
+   	  // If necessary, you could initiate an AJAX request here (and then do the updating in a callback).
+   	  // Update the modal's content. We'll use jQuery here, but you could use a data binding library or other methods instead.
+   	  var modal = $(this)
+   	  modal.find('.modal-title').text('Pemenang ' + mdprogram)
+   	  modal.find('.modal-body span').html(mdwinner)
+   	  modal.find('.modal-body img').attr('src',mdimg)
+   	  ga('send', 'event', 'Info', 'Show Pemenang', mdprogram)
+   	})
+</script>
+</body>
+</html>
